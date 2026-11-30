@@ -43,8 +43,9 @@ The pipeline is polite to both: it identifies itself (`User-Agent: jetcalm-data/
 |---|---|---|
 | [`pipeline`](.github/workflows/pipeline.yml) | Hourly at :23, or by hand | Finds the newest complete WAFS run and GFS cycle. If `manifest.json` already names both, it stops. Otherwise it builds the step files and the manifest, keeps the two newest builds, and force-pushes the result as a single commit to `gh-pages`. A second step rebuilds the flight-number table about once a day (after the source's daily update, around 04:50 UTC) and publishes it the same way |
 | [`staleness`](.github/workflows/monitor.yml) | Every 3 hours | Fails if the published manifest is older than 12 hours, a step file can't be read, or the flight-number table is older than 72 hours |
-| [`tests`](.github/workflows/tests.yml) | On every push | `pytest` |
+| [`tests`](.github/workflows/tests.yml) | On every push | `pytest`, then the route log's Node tests |
 | [`verify`](.github/workflows/verify.yml) | Every 6 hours at :53 | Scores the published forecast against pilot reports from the Aviation Weather Center and commits the results to [`verification/`](verification/) and [`docs/verification.md`](docs/verification.md) (about a minute; the commit is `[skip ci]`) |
+| [`routes`](.github/workflows/routes.yml) | Hourly at :37, or by hand | Keeps what the forecast said for 154 busy routes, one small file per departure time and build under [`routes/log/`](routes/log/) on `main`, because the site only holds the two newest builds ([ROUTES.md](ROUTES.md)). A few seconds a run; the commit is `[skip ci]`. It only reads the published feed |
 | [`reports`](.github/workflows/reports.yml) | Hourly at :17, or by hand | Writes the last 3 hours of pilot turbulence reports (smooth ones included, any altitude; aircraft type only, no call signs) to [`reports/latest.json`](reports/latest.json) on `main` for the free [turbulence tracker](https://juicypasta.github.io/jetcalm/turbulence-tracker/), which reads it from `raw.githubusercontent.com` because the AWC API sends no CORS header (about a minute; the commit is `[skip ci]`) |
 
 If the WAFS step fails (images moved, palette changed, server down), the run publishes a GFS-only feed that still covers 6–120 hours, using the last stored calibration (`v1/calibration.json`, with the committed [`calibration.json`](calibration.json) as the last resort), and the workflow ends red. The manifest then has `"wafs_run": null` and a `problems` entry.
@@ -63,6 +64,9 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m jetcalm_data.flights --site site --lookup "BA 117"
 .venv/bin/python -m jetcalm_data.verify --site site/v1  # scores the feed in site/v1 against pilot reports
 .venv/bin/python -m jetcalm_data.reports                # writes reports/latest.json
+node routes/log.mjs --out /tmp/route-log                # the route log for the current build (Node 24, no packages)
+node --test routes/test/*.test.mjs
+.venv/bin/python -m jetcalm_data.routes_table --from 2026-12-15 --to 2027-01-05   # the route log as a ranking table
 ```
 
 ## Layout
@@ -79,5 +83,6 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `jetcalm_data/sample.py`, `monitor.py` | Reference reader; staleness check |
 | `jetcalm_data/verify.py` | Forecast vs pilot reports ([docs/verification.md](docs/verification.md)) |
 | `jetcalm_data/reports.py` | The latest pilot reports for the web tracker (reuses `verify`'s fetcher and parser) |
+| `routes/`, `jetcalm_data/routes_table.py` | The route log: the route list, the job, its log and the ranking table ([ROUTES.md](ROUTES.md)) |
 | `docs/thresholds.md` | The level thresholds checked against ICAO Annex 3, AWC and NCAR |
 | `tests/fixtures/` | AWC images of the 2026-11-22 12Z run (F12) and the tile the original proof made from them |
