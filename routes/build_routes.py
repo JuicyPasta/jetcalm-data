@@ -125,6 +125,11 @@ CAA_AIRPORTS = {
 }
 
 
+# City names for the table where the airport table has the municipality.
+CITIES = {"ATH": "Athens", "ADB": "Izmir", "KUL": "Kuala Lumpur", "ECN": "Nicosia (Ercan)", "CJU": "Jeju",
+          "LPA": "Gran Canaria", "JTR": "Santorini", "DEL": "Delhi", "MDE": "Medellin"}
+
+
 def get(url):
     r = requests.get(url, headers=UA, timeout=60)
     r.raise_for_status()
@@ -215,7 +220,7 @@ def main(argv=None):
         "note": "Fixed list for the route log (ROUTES.md). A route is flown from 'from' to 'to'. Do not remove routes.",
         "airports_from": json.load(open(a.airports)).get("source", ""),
         "sources": SOURCES,
-        "airports": {c: {"name": table[c][2], "city": table[c][3], "country": table[c][4],
+        "airports": {c: {"name": table[c][2], "city": CITIES.get(c, table[c][3]), "country": table[c][4],
                          "lat": table[c][5], "lon": table[c][6]} for c in sorted(used)},
         "routes": routes,
     }
