@@ -1,0 +1,54 @@
+name: routes
+
+# The route log (ROUTES.md): what the forecast said for a fixed list of busy
+# routes, kept because the site only holds the two newest builds. Hourly so no
+# build is missed (a new one arrives about every 6 hours); a run with nothing
+# new takes a few seconds. It has its own workflow and concurrency group, only
+# reads the published feed and never touches gh-pages, so it cannot slow or
+# stop the tile publish. The commit says [skip ci], so it starts no other
+# workflow.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: routes
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Log the current build
+        id: log
+        continue-on-error: true
+        run: node routes/log.mjs
+
+      - name: Commit
+        run: |
+          git config user.name "jetcalm-data routes"
+          git config user.email "actions@users.noreply.github.com"
+          git add routes/log
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit --quiet -m "Route log $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do
+            git pull --quiet --rebase origin main && git push --quiet origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::error::push failed"; exit 1
+
+      - name: Fail if a departure time could not be logged
+        if: steps.log.outcome != 'success'
+        run: |
+          echo "::error::A departure time was not logged. See the Log step. The next run tries again."
+          exit 1

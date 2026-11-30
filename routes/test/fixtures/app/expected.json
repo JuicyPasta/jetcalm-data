@@ -1,0 +1,634 @@
+{
+ "note": "Values read from the fixture step files with jetcalm-data/jetcalm_data/sample.py (nearest cell). See jetcalm-data/FORMAT.md.",
+ "source": "https://juicypasta.github.io/jetcalm-data/v1/",
+ "manifest_generated": "2026-11-23T03:10:00Z",
+ "files": [
+  {
+   "file": "2026112218/f030.bin.gz",
+   "valid": "2026-11-24T00:00:00Z",
+   "kind": "wafs",
+   "layers": [
+    "cruise_mid",
+    "cruise_max",
+    "low_max",
+    "cb"
+   ],
+   "gzip_bytes": 98345,
+   "raw_bytes": 866880,
+   "layer_stats": {
+    "cruise_mid": {
+     "max": 46,
+     "cells_ge_15": 48127,
+     "sum": 861418
+    },
+    "cruise_max": {
+     "max": 56,
+     "cells_ge_15": 74662,
+     "sum": 1374930
+    },
+    "low_max": {
+     "max": 60,
+     "cells_ge_15": 55912,
+     "sum": 1049425
+    },
+    "cb": {
+     "max": 100,
+     "cells_ge_15": 17750,
+     "sum": 1015384
+    }
+   },
+   "points": [
+    {
+     "name": "JFK",
+     "lat": 40.6413,
+     "lon": -73.7781,
+     "row": 69,
+     "col": 212,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "LHR",
+     "lat": 51.47,
+     "lon": -0.4543,
+     "row": 47,
+     "col": 359,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "mid-Atlantic 50N 30W",
+     "lat": 50.0,
+     "lon": -30.0,
+     "row": 50,
+     "col": 300,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "LAX",
+     "lat": 33.9416,
+     "lon": -118.4085,
+     "row": 82,
+     "col": 123,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "NRT",
+     "lat": 35.772,
+     "lon": 140.3929,
+     "row": 78,
+     "col": 641,
+     "values": {
+      "cruise_mid": 15,
+      "cruise_max": 20,
+      "low_max": 20,
+      "cb": 0
+     }
+    },
+    {
+     "name": "North Pacific 45N 170E",
+     "lat": 45.0,
+     "lon": 170.0,
+     "row": 60,
+     "col": 700,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "date line 40N 179.9E",
+     "lat": 40.0,
+     "lon": 179.9,
+     "row": 70,
+     "col": 0,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 17,
+      "low_max": 20,
+      "cb": 0
+     }
+    },
+    {
+     "name": "north edge 75N 0E",
+     "lat": 75.0,
+     "lon": 0.0,
+     "row": 0,
+     "col": 360,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "south edge 75S 179.5E",
+     "lat": -75.0,
+     "lon": 179.5,
+     "row": 300,
+     "col": 719,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "equator 0N 0E",
+     "lat": 0.0,
+     "lon": 0.0,
+     "row": 150,
+     "col": 360,
+     "values": {
+      "cruise_mid": 20,
+      "cruise_max": 24,
+      "low_max": 0,
+      "cb": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "2026112218/f033.bin.gz",
+   "valid": "2026-11-24T03:00:00Z",
+   "kind": "wafs",
+   "layers": [
+    "cruise_mid",
+    "cruise_max",
+    "low_max",
+    "cb"
+   ],
+   "gzip_bytes": 99168,
+   "raw_bytes": 866880,
+   "layer_stats": {
+    "cruise_mid": {
+     "max": 48,
+     "cells_ge_15": 49543,
+     "sum": 899363
+    },
+    "cruise_max": {
+     "max": 58,
+     "cells_ge_15": 75555,
+     "sum": 1406370
+    },
+    "low_max": {
+     "max": 64,
+     "cells_ge_15": 56051,
+     "sum": 1052158
+    },
+    "cb": {
+     "max": 100,
+     "cells_ge_15": 17429,
+     "sum": 966196
+    }
+   },
+   "points": [
+    {
+     "name": "JFK",
+     "lat": 40.6413,
+     "lon": -73.7781,
+     "row": 69,
+     "col": 212,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "LHR",
+     "lat": 51.47,
+     "lon": -0.4543,
+     "row": 47,
+     "col": 359,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "mid-Atlantic 50N 30W",
+     "lat": 50.0,
+     "lon": -30.0,
+     "row": 50,
+     "col": 300,
+     "values": {
+      "cruise_mid": 20,
+      "cruise_max": 20,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "LAX",
+     "lat": 33.9416,
+     "lon": -118.4085,
+     "row": 82,
+     "col": 123,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "NRT",
+     "lat": 35.772,
+     "lon": 140.3929,
+     "row": 78,
+     "col": 641,
+     "values": {
+      "cruise_mid": 18,
+      "cruise_max": 18,
+      "low_max": 18,
+      "cb": 0
+     }
+    },
+    {
+     "name": "North Pacific 45N 170E",
+     "lat": 45.0,
+     "lon": 170.0,
+     "row": 60,
+     "col": 700,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "date line 40N 179.9E",
+     "lat": 40.0,
+     "lon": 179.9,
+     "row": 70,
+     "col": 0,
+     "values": {
+      "cruise_mid": 15,
+      "cruise_max": 17,
+      "low_max": 17,
+      "cb": 0
+     }
+    },
+    {
+     "name": "north edge 75N 0E",
+     "lat": 75.0,
+     "lon": 0.0,
+     "row": 0,
+     "col": 360,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "south edge 75S 179.5E",
+     "lat": -75.0,
+     "lon": 179.5,
+     "row": 300,
+     "col": 719,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0,
+      "low_max": 0,
+      "cb": 0
+     }
+    },
+    {
+     "name": "equator 0N 0E",
+     "lat": 0.0,
+     "lon": 0.0,
+     "row": 150,
+     "col": 360,
+     "values": {
+      "cruise_mid": 15,
+      "cruise_max": 28,
+      "low_max": 18,
+      "cb": 0
+     }
+    }
+   ]
+  },
+  {
+   "file": "2026112218-cal2026112218/f102.bin.gz",
+   "valid": "2026-11-27T00:00:00Z",
+   "kind": "outlook",
+   "layers": [
+    "cruise_mid",
+    "cruise_max"
+   ],
+   "gzip_bytes": 53272,
+   "raw_bytes": 433440,
+   "layer_stats": {
+    "cruise_mid": {
+     "max": 44,
+     "cells_ge_15": 46494,
+     "sum": 860133
+    },
+    "cruise_max": {
+     "max": 58,
+     "cells_ge_15": 80030,
+     "sum": 1521095
+    }
+   },
+   "points": [
+    {
+     "name": "JFK",
+     "lat": 40.6413,
+     "lon": -73.7781,
+     "row": 69,
+     "col": 212,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 18
+     }
+    },
+    {
+     "name": "LHR",
+     "lat": 51.47,
+     "lon": -0.4543,
+     "row": 47,
+     "col": 359,
+     "values": {
+      "cruise_mid": 15,
+      "cruise_max": 15
+     }
+    },
+    {
+     "name": "mid-Atlantic 50N 30W",
+     "lat": 50.0,
+     "lon": -30.0,
+     "row": 50,
+     "col": 300,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    },
+    {
+     "name": "LAX",
+     "lat": 33.9416,
+     "lon": -118.4085,
+     "row": 82,
+     "col": 123,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    },
+    {
+     "name": "NRT",
+     "lat": 35.772,
+     "lon": 140.3929,
+     "row": 78,
+     "col": 641,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 18
+     }
+    },
+    {
+     "name": "North Pacific 45N 170E",
+     "lat": 45.0,
+     "lon": 170.0,
+     "row": 60,
+     "col": 700,
+     "values": {
+      "cruise_mid": 22,
+      "cruise_max": 22
+     }
+    },
+    {
+     "name": "date line 40N 179.9E",
+     "lat": 40.0,
+     "lon": 179.9,
+     "row": 70,
+     "col": 0,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    },
+    {
+     "name": "north edge 75N 0E",
+     "lat": 75.0,
+     "lon": 0.0,
+     "row": 0,
+     "col": 360,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    },
+    {
+     "name": "south edge 75S 179.5E",
+     "lat": -75.0,
+     "lon": 179.5,
+     "row": 300,
+     "col": 719,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    },
+    {
+     "name": "equator 0N 0E",
+     "lat": 0.0,
+     "lon": 0.0,
+     "row": 150,
+     "col": 360,
+     "values": {
+      "cruise_mid": 0,
+      "cruise_max": 0
+     }
+    }
+   ]
+  }
+ ],
+ "route_example": {
+  "note": "JFK-LHR, great circle at a constant 850 km/h, departing 2026-11-23T23:00:00Z, cruise_max, nearest step in time, one sample every 20 min. Only samples whose step file is in this fixture set are listed.",
+  "samples": [
+   {
+    "min": 0,
+    "lat": 40.64,
+    "lon": -73.78,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 20,
+    "lat": 42.17,
+    "lon": -71.15,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 40,
+    "lat": 43.63,
+    "lon": -68.4,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 60,
+    "lat": 45.16,
+    "lon": -65.22,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 80,
+    "lat": 46.47,
+    "lon": -62.18,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 100,
+    "lat": 47.7,
+    "lon": -58.99,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 17,
+    "level": "light"
+   },
+   {
+    "min": 120,
+    "lat": 48.83,
+    "lon": -55.66,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   },
+   {
+    "min": 140,
+    "lat": 49.96,
+    "lon": -51.82,
+    "step": "2026-11-24T00:00:00Z",
+    "file": "2026112218/f030.bin.gz",
+    "value": 17,
+    "level": "light"
+   },
+   {
+    "min": 160,
+    "lat": 50.87,
+    "lon": -48.19,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 15,
+    "level": "light"
+   },
+   {
+    "min": 180,
+    "lat": 51.67,
+    "lon": -44.41,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 17,
+    "level": "light"
+   },
+   {
+    "min": 200,
+    "lat": 52.34,
+    "lon": -40.51,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 15,
+    "level": "light"
+   },
+   {
+    "min": 220,
+    "lat": 52.93,
+    "lon": -36.1,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 18,
+    "level": "light"
+   },
+   {
+    "min": 240,
+    "lat": 53.31,
+    "lon": -32.0,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 20,
+    "level": "light"
+   },
+   {
+    "min": 260,
+    "lat": 53.56,
+    "lon": -27.84,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 18,
+    "level": "light"
+   },
+   {
+    "min": 280,
+    "lat": 53.65,
+    "lon": -23.64,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 17,
+    "level": "light"
+   },
+   {
+    "min": 300,
+    "lat": 53.61,
+    "lon": -19.44,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 15,
+    "level": "light"
+   },
+   {
+    "min": 320,
+    "lat": 53.38,
+    "lon": -14.85,
+    "step": "2026-11-24T03:00:00Z",
+    "file": "2026112218/f033.bin.gz",
+    "value": 0,
+    "level": "smooth"
+   }
+  ]
+ }
+}
