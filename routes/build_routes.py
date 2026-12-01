@@ -148,10 +148,10 @@ CAA_AIRPORTS = {
 }
 
 
-# City names for the table where the airport table has the municipality.
-CITIES = {"ATH": "Athens", "ADB": "Izmir", "KUL": "Kuala Lumpur", "ECN": "Nicosia (Ercan)", "CJU": "Jeju",
-          "LPA": "Gran Canaria", "JTR": "Santorini", "DEL": "Delhi", "MDE": "Medellin",
-          "XNN": "Xining", "LXA": "Lhasa", "MRS": "Marseille", "JAC": "Jackson Hole"}
+# City names for the table where the app's airport table is too short for it.
+# (The municipalities this list used to fix, Athens for one, are fixed in the
+# app's table itself since 2026-11-30.)
+CITIES = {"ECN": "Nicosia (Ercan)", "JAC": "Jackson Hole"}
 
 
 def get(url):

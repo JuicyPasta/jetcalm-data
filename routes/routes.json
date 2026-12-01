@@ -124,7 +124,7 @@
   "MAD": {"name": "Adolfo Suárez Madrid–Barajas Airport", "city": "Madrid", "country": "ES", "lat": 40.4934, "lon": -3.5722},
   "MAN": {"name": "Manchester Airport", "city": "Manchester", "country": "GB", "lat": 53.3494, "lon": -2.2795},
   "MCO": {"name": "Orlando International Airport", "city": "Orlando", "country": "US", "lat": 28.4294, "lon": -81.309},
-  "MDE": {"name": "Jose Maria Córdova International Airport", "city": "Medellin", "country": "CO", "lat": 6.1645, "lon": -75.4231},
+  "MDE": {"name": "Jose Maria Córdova International Airport", "city": "Medellín", "country": "CO", "lat": 6.1645, "lon": -75.4231},
   "MDZ": {"name": "Governor Francisco Gabrielli International Airport", "city": "Mendoza", "country": "AR", "lat": -32.8317, "lon": -68.7929},
   "MEL": {"name": "Melbourne Airport", "city": "Melbourne", "country": "AU", "lat": -37.6707, "lon": 144.8379},
   "MIA": {"name": "Miami International Airport", "city": "Miami", "country": "US", "lat": 25.796, "lon": -80.2898},
