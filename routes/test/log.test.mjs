@@ -48,7 +48,11 @@ function harness(files, out = new Map()) {
 }
 
 test('the route list is fixed, sorted and complete', () => {
-  assert.ok(routeList.routes.length >= 150 && routeList.routes.length <= 160, `${routeList.routes.length} routes`);
+  assert.equal(routeList.routes.length, 171);
+  // 154 busy routes, and 17 that are only here because a turbulence ranking names them.
+  const only = (source) => routeList.routes.filter((r) => r.lists.every((l) => l.source === source)).length;
+  assert.equal(only('turbli-2025'), 17);
+  assert.equal(routeList.routes.filter((r) => r.lists.some((l) => l.source !== 'turbli-2025')).length, 154);
   const ids = routeList.routes.map((r) => r.id);
   assert.deepEqual(ids, [...new Set(ids)].sort());
   for (const r of routeList.routes) {

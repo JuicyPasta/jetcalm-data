@@ -1,7 +1,8 @@
 """The route log as a ranking table: which of the logged routes had the bumpiest forecasts.
 
 usage: python -m jetcalm_data.routes_table --from 2026-12-15 --to 2027-01-05
-           [--log routes/log] [--routes routes/routes.json] [--format md|csv|json] [--out FILE]
+           [--without SOURCE ...] [--log routes/log] [--routes routes/routes.json]
+           [--format md|csv|json] [--out FILE]
 
 Reads the files the `routes` workflow wrote (ROUTES.md). Needs no tiles.
 
@@ -11,6 +12,9 @@ Reads the files the `routes` workflow wrote (ROUTES.md). Needs no tiles.
   Anything else is counted as missing. Missing is never read as calm.
 - Routes are ranked by the mean headline level (0 calm .. 4 severe), then by
   the mean share of flight time at moderate or above.
+- `lists` names the lists a route came from (routes.json). `--without
+  turbli-2025` leaves out the routes that are only there because a turbulence
+  ranking names them, so the table holds busy routes only.
 """
 import argparse
 import csv
@@ -24,7 +28,7 @@ from pathlib import Path
 LEVELS = ["calm", "light", "moderate", "strong", "severe"]
 MAX_NODATA = 200           # thousandths of the flight time
 COLUMNS = ["rank", "route", "cities", "km", "samples", "missing", "days", "mean_level", "peak_level",
-           "days_moderate", "moderate_time_pct", "peak_edr"]
+           "days_moderate", "moderate_time_pct", "peak_edr", "lists"]
 
 
 def read_log(path):
@@ -65,20 +69,26 @@ def is_sample(row):
     return row["headline"] != "" and int(row["nodata"]) <= MAX_NODATA
 
 
-def table(newest, routes):
-    """Ranked rows, one per route that has at least one sample; routes without one come last, unranked."""
+def table(newest, routes, without=()):
+    """Ranked rows, one per route that has at least one sample; routes without one come last, unranked.
+
+    A route is left out when every list it is on is in `without`.
+    """
     by_route = {}
     for (route, _dep), (_generated, row) in newest.items():
         by_route.setdefault(route, []).append(row)
     out = []
     for r in routes["routes"]:
+        lists = sorted({x["source"] for x in r.get("lists", [])})
+        if lists and all(x in without for x in lists):
+            continue
         rows = by_route.get(r["id"], [])
         good = [x for x in rows if is_sample(x)]
         a, b = routes["airports"][r["from"]], routes["airports"][r["to"]]
         line = {"rank": None, "route": r["id"], "cities": f"{a['city']} - {b['city']}", "km": r["km"],
                 "samples": len(good), "missing": len(rows) - len(good), "days": len({x["dep"][:10] for x in good}),
                 "mean_level": None, "peak_level": None, "days_moderate": None, "moderate_time_pct": None,
-                "peak_edr": None}
+                "peak_edr": None, "lists": " + ".join(lists)}
         if good:
             levels = [int(x["headline"]) for x in good]
             # Share of the flight time that has data, so a gap does not dilute it.
@@ -126,6 +136,8 @@ def main(argv=None):
     ap.add_argument("--to", dest="last", required=True, type=date.fromisoformat)
     ap.add_argument("--log", default="routes/log")
     ap.add_argument("--routes", default="routes/routes.json")
+    ap.add_argument("--without", nargs="+", default=[], metavar="SOURCE",
+                    help="leave out routes that are only on these lists, e.g. turbli-2025")
     ap.add_argument("--format", choices=["md", "csv", "json"], default="md")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -135,7 +147,11 @@ def main(argv=None):
     if not newest:
         print(f"no log files for {a.first} to {a.last} under {a.log}", file=sys.stderr)
         return 1
-    text = render(table(newest, json.load(open(a.routes))), a.format, a.first, a.last, info)
+    routes = json.load(open(a.routes))
+    unknown = [x for x in a.without if x not in routes.get("sources", {})]
+    if unknown:
+        ap.error(f"no such list in {a.routes}: {', '.join(unknown)}")
+    text = render(table(newest, routes, a.without), a.format, a.first, a.last, info)
     if a.out:
         Path(a.out).write_text(text)
     else:

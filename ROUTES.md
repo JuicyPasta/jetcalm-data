@@ -1,8 +1,8 @@
 # Route log
 
-The site keeps the step files of the two newest builds and nothing older, so what the forecast said for a given day can't be rebuilt later. The route log keeps it for a fixed list of 154 busy routes: every forecast build, every route, what the Jetcalm app would have shown for a flight leaving at the start of that build's window.
+The site keeps the step files of the two newest builds and nothing older, so what the forecast said for a given day can't be rebuilt later. The route log keeps it for a fixed list of 171 routes, 154 busy ones and 17 that a turbulence ranking names: every forecast build, every route, what the Jetcalm app would have shown for a flight leaving at the start of that build's window.
 
-It started on 2026-11-30 (first departure logged: 2026-12-01 00:00 UTC). Days before that are not in it and can't be added.
+It started on 2026-11-30 (first departure logged: 2026-12-01 00:00 UTC). Days before that are not in it and can't be added. The 17 ranking routes were added a few hours later, so the first file has 154 rows and every later one 171.
 
 ## What is logged
 
@@ -88,7 +88,9 @@ The path is the same both ways. What differs is when the flight is where, and wh
 
 ## The route list
 
-[`routes/routes.json`](routes/routes.json), built on 2026-11-30 by [`routes/build_routes.py`](routes/build_routes.py). 154 routes between 107 airports in 39 countries: 72 under 1,500 km, 32 from 1,500 to 4,000 km, 50 over 4,000 km. Every route says which list it came from, with its rank and figure there. 12 routes are on more than one list.
+[`routes/routes.json`](routes/routes.json), built on 2026-11-30 by [`routes/build_routes.py`](routes/build_routes.py). 171 routes between 124 airports in 42 countries: 88 under 1,500 km, 33 from 1,500 to 4,000 km, 50 over 4,000 km. Every route says which list it came from, with its rank and figure there. 12 routes are on more than one list.
+
+154 of them are busy routes, from five traffic lists:
 
 | Source | Measure | Taken | Routes |
 |---|---|---|---|
@@ -97,6 +99,14 @@ The path is the same both ways. What differs is when the flight is where, and wh
 | [UK Civil Aviation Authority, Annual airport data 2025](https://www.caa.co.uk/data-and-analysis/uk-aviation-market/airports/uk-airport-data/uk-airport-data-2025/annual-2025/), Table 12.1 | Passengers between a UK and a foreign airport, 2025 | The first 30 | 30 |
 | [US Department of Transportation, Consumer Airfare Report, Table 1a](https://data.transportation.gov/d/tfrh-tu9e) | Passengers per day, October to December 2025, the quarter with Thanksgiving and Christmas | The first 35 airport pairs | 35 |
 | [US Department of Transportation, U.S. International Air Passenger Statistics](https://data.transportation.gov/d/xgub-n9bw) (T-100 International) | Passengers between a US and a foreign airport, 2025 | The first 35 airport pairs at least 4,000 km apart | 35 |
+
+The other 17 are not busy routes. They are the routes a table like this is expected to have, taken from a ranking of measured turbulence, and marked as their own list so the table can show them or leave them out (`--without turbli-2025`):
+
+| Source | Measure | Taken | Routes |
+|---|---|---|---|
+| [Turbli, The Most Turbulent Flight Routes of 2025](https://turbli.com/historical-data/most-turbulent-flight-routes-of-2025/), read on 2026-11-30 | Average turbulence along recorded flight tracks in 2025, from Turbli's forecast archive, about 10,000 routes between the 550 largest airports | The 10 routes of the world list and the first two of each continent list (North America, South America, Europe, Asia, Oceania, Africa) | 17 |
+
+That is Mendoza to Santiago and three more routes over the Andes, five around Xining, Lanzhou, Yinchuan and Lhasa, Denver to Jackson Hole and to Albuquerque, Nice to Geneva and to Marseille, Christchurch to Wellington, Brisbane to Sydney, and Durban to Johannesburg and to Cape Town. None of them was on a traffic list. Three routes that were already on one are also in Turbli's continent lists (Melbourne to Sydney, Bergen to Oslo, Denver to Las Vegas).
 
 Only airports in the app's airport table (OurAirports, 2026-11-22) are used; none of the routes above had to be dropped for that.
 
@@ -107,6 +117,7 @@ The list is fixed. Adding a route later is fine (its log starts that day). Remov
 ```sh
 python -m jetcalm_data.routes_table --from 2026-12-15 --to 2027-01-05
 python -m jetcalm_data.routes_table --from 2026-12-15 --to 2027-01-05 --format csv --out holidays.csv
+python -m jetcalm_data.routes_table --from 2026-12-15 --to 2027-01-05 --without turbli-2025   # busy routes only
 ```
 
 It reads only `routes/log/` and `routes/routes.json`. One line per route, ranked by mean headline level:
@@ -121,6 +132,7 @@ It reads only `routes/log/` and `routes/routes.json`. One line per route, ranked
 | `days_moderate` | Days with at least one headline of moderate or above |
 | `moderate_time_pct` | Mean share of the flight time (the part with data) expected at moderate or above |
 | `peak_edr` | The highest expected EDR on any sample |
+| `lists` | The lists the route is on. `--without` leaves out the routes that are on no other list |
 
 Days are UTC days of the departure. A departure logged from two builds counts once, from the newer one. Routes with no sample are listed last without a rank.
 
@@ -131,12 +143,13 @@ Days are UTC days of the departure. A departure logged from two builds counts on
 - One cruise altitude for the expected value (FL340), with the larger of FL300, FL340 and FL390 as "could reach".
 - Four fixed departure times a day, not real schedules. The estimated flight time has no wind in it.
 - No coverage beyond 75° north or south. Routes that go over the Arctic (Seoul to New York) lose part of every flight to `nodata`.
-- The list is busy routes from five public lists, not every route. Long-haul routes that touch neither the US nor the UK are in it only where OAG or Eurostat name them. The route that yearly rankings of measured turbulence put first, Mendoza to Santiago, is not a busy route and is not in it.
+- The list is busy routes from five public lists plus 17 routes from one turbulence ranking, not every route. Long-haul routes that touch neither the US nor the UK are in it only where OAG or Eurostat name them. A table with the ranking routes in it mixes two kinds of route: say so, or leave them out.
+- Turbli's ranking is its own measure (a year of its forecast along recorded tracks). This log is another one (our forecast along great circles, four departures a day). The two will not agree route by route.
 - Rows are from the forecast published at the time, about half an hour before departure, or older if a build was late.
 
 ## Cost
 
-Measured on the first run (2026-11-30): the job step takes about a second, the whole workflow run 13 seconds. One file is 3.4 KB, so about 14 KB a day at four builds a day, 0.4 MB a month.
+Measured on the first run (2026-11-30): the job step takes about a second, the whole workflow run 13 seconds. One file was 3.4 KB with 154 routes and is about 3.8 KB with 171, so about 15 KB a day at four builds a day, under 0.5 MB a month.
 
 ## Files
 

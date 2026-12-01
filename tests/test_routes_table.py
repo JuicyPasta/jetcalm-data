@@ -12,10 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADER = ("route,from,dep,min,headline,calm,light,moderate,strong,severe,nodata,"
           "worst_level,worst_start,worst_end,worst_peak,peak,reach,outlook,storm")
 ROUTES = {
+    "sources": {"busy": {}, "bumpy": {}},
     "airports": {c: {"city": c.title(), "lat": 0, "lon": 0} for c in ("AAA", "BBB", "CCC", "DDD")},
-    "routes": [{"id": "AAA-BBB", "from": "AAA", "to": "BBB", "km": 1000},
-               {"id": "AAA-CCC", "from": "AAA", "to": "CCC", "km": 2000},
-               {"id": "CCC-DDD", "from": "CCC", "to": "DDD", "km": 9000}],
+    "routes": [{"id": "AAA-BBB", "from": "AAA", "to": "BBB", "km": 1000, "lists": [{"source": "busy"}]},
+               {"id": "AAA-CCC", "from": "AAA", "to": "CCC", "km": 2000, "lists": [{"source": "bumpy"}]},
+               {"id": "CCC-DDD", "from": "CCC", "to": "DDD", "km": 9000,
+                "lists": [{"source": "busy"}, {"source": "bumpy"}]}],
 }
 
 
@@ -78,6 +80,27 @@ def test_table_newest_build_wins_and_missing_is_not_calm(tmp_path):
     d = rows["CCC-DDD"]                       # never enough data: listed, not ranked, not calm
     assert (d["rank"], d["samples"], d["missing"]) == (None, 0, 3)
     assert d["mean_level"] is None and d["peak_level"] is None and d["days_moderate"] is None
+    assert (c["lists"], b["lists"], d["lists"]) == ("bumpy", "busy", "bumpy + busy")
+
+
+def test_without_a_list_drops_the_routes_that_are_only_on_it(tmp_path, capsys):
+    build(tmp_path)
+    newest, _ = routes_table.load(tmp_path, date(2026, 12, 15), date(2026, 12, 16))
+    rows = routes_table.table(newest, ROUTES, without=["bumpy"])
+    # AAA-CCC is only on the bumpy list: gone. CCC-DDD is on both: stays. The rest moves up.
+    assert [(r["route"], r["rank"]) for r in rows] == [("AAA-BBB", 1), ("CCC-DDD", None)]
+    assert [r["route"] for r in routes_table.table(newest, ROUTES, without=["busy", "bumpy"])] == []
+
+    routes = tmp_path / "routes.json"
+    routes.write_text(json.dumps(ROUTES))
+    args = ["--from", "2026-12-15", "--to", "2026-12-16", "--log", str(tmp_path), "--routes", str(routes)]
+    assert routes_table.main(args + ["--without", "bumpy", "--format", "csv"]) == 0
+    assert [r["route"] for r in csv.DictReader(io.StringIO(capsys.readouterr().out))] == ["AAA-BBB", "CCC-DDD"]
+    try:
+        routes_table.main(args + ["--without", "nope"])
+        assert False, "an unknown list must be refused"
+    except SystemExit as e:
+        assert e.code == 2
 
 
 def test_formats_and_command(tmp_path, capsys):
@@ -88,7 +111,7 @@ def test_formats_and_command(tmp_path, capsys):
     assert routes_table.main(args) == 0
     md = capsys.readouterr().out
     assert "| 1 | AAA-CCC | Aaa - Ccc | 2000 | 3 | 0 | 2 | 2.33 | severe | 2 |" in md
-    assert "|  | CCC-DDD | Ccc - Ddd | 9000 | 0 | 3 | 0 |  |  |  |  |  |" in md
+    assert "|  | CCC-DDD | Ccc - Ddd | 9000 | 0 | 3 | 0 |  |  |  |  |  | bumpy + busy |" in md
     assert "A forecast, not what flights measured." in md
 
     assert routes_table.main(args + ["--format", "csv", "--out", str(tmp_path / "t.csv")]) == 0
@@ -110,13 +133,20 @@ def test_reads_a_file_the_job_wrote():
     assert meta["generated"] == "2026-11-30T23:25:07Z" and meta["wafs_run"] == "2026113018"
     assert list(rows[0]) == HEADER.split(",")
     routes = json.load(open(ROOT / "routes" / "routes.json"))
+    # The list only grows: every route of the first file is still in it.
     assert len(rows) == meta["routes"] == 154 and {r["route"] for r in rows} <= {r["id"] for r in routes["routes"]}
     jfk = next(r for r in rows if r["route"] == "JFK-LHR")
     assert (jfk["from"], jfk["min"], jfk["headline"], jfk["calm"], jfk["light"], jfk["moderate"]) == \
         ("JFK", "430", "2", "568", "261", "171")
     newest, _ = routes_table.load(log, date(2026, 12, 1), date(2026, 12, 1))
     table = routes_table.table(newest, routes)
-    assert len(table) == 154 and table[0]["rank"] == 1 and table[0]["mean_level"] >= table[1]["mean_level"]
+    assert len(table) == len(routes["routes"]) and table[0]["rank"] == 1
+    assert table[0]["mean_level"] >= table[1]["mean_level"]
+    # The routes added on 2026-11-30 from a turbulence ranking have no row in this file: listed, not ranked.
+    added = [r for r in table if r["lists"] == "turbli-2025"]
+    assert len(added) == 17 and all(r["rank"] is None and r["samples"] == 0 for r in added)
+    busy = routes_table.table(newest, routes, without=["turbli-2025"])
+    assert len(busy) == 154 and all("turbli" not in r["lists"] for r in busy)
 
 
 def test_every_committed_log_file_is_readable():

@@ -2,7 +2,7 @@
 
 usage: python routes/build_routes.py --airports path/to/airports.json [--out routes/routes.json]
 
-Run once, on 2026-11-30. Kept so the list can be checked or rebuilt. The log
+Run on 2026-11-30. Kept so the list can be checked or rebuilt. The log
 only makes sense if the list stays the same, so add routes if you must, but
 do not remove any. Sources and rules are in ROUTES.md.
 
@@ -69,6 +69,16 @@ SOURCES = {
         "measure": "passengers, 2025, between a US airport and a foreign airport",
         "take": f"the first 35 airport pairs at least {LONG_HAUL_KM} km apart",
     },
+    "turbli-2025": {
+        "title": "Turbli, The Most Turbulent Flight Routes of 2025",
+        "url": "https://turbli.com/historical-data/most-turbulent-flight-routes-of-2025/",
+        "measure": "average turbulence along recorded flight tracks in 2025, from Turbli's forecast archive, "
+                   "on its 0 to 100 EDR scale; about 10,000 routes between the 550 largest airports",
+        "via": "read on 2026-11-30",
+        "take": "the 10 routes of the world list and the first two of each continent list",
+        "kind": "turbulence ranking, not a traffic list: these routes are here because readers expect them, "
+                "not because they are busy",
+    },
 }
 
 # OAG 2025 seats (both directions). Top 10 overall, then other routes with a
@@ -85,6 +95,19 @@ OAG = [
     ("ICN", "KIX", 4959596, "international 5"), ("CGK", "SIN", 4619323, "international 6"),
     ("DXB", "RUH", 4465632, "international 7"), ("BKK", "HKG", 4169125, "international 8"),
     ("NRT", "TPE", 4021181, "international 9"), ("JFK", "LHR", 3971000, "international 10"),
+]
+
+# Turbli 2025: the world list, then the first two of each continent list that
+# are not already above. Value: Turbli's average turbulence (EDR, 0 to 100).
+TURBLI = [
+    ("MDZ", "SCL", 22.983, "world 1, South America 1"), ("XNN", "INC", 18.935, "world 2, Asia 1"),
+    ("TFU", "XNN", 18.758, "world 3, Asia 2"), ("COR", "SCL", 18.643, "world 4, South America 2"),
+    ("VVI", "SCL", 18.33, "world 5"), ("TFU", "LHW", 18.322, "world 6"), ("MDZ", "SLA", 18.307, "world 7"),
+    ("CTU", "INC", 18.282, "world 8"), ("XNN", "LXA", 18.181, "world 9"),
+    ("DEN", "JAC", 18.18, "world 10, North America 1"), ("ABQ", "DEN", 18.18, "North America 2"),
+    ("GVA", "NCE", 15.367, "Europe 1"), ("MRS", "NCE", 14.89, "Europe 2"),
+    ("CHC", "WLG", 15.092, "Oceania 1"), ("BNE", "SYD", 14.992, "Oceania 2"),
+    ("DUR", "JNB", 14.707, "Africa 1"), ("CPT", "DUR", 14.647, "Africa 2"),
 ]
 
 # Wikipedia article title -> IATA, for the Europe table.
@@ -127,7 +150,8 @@ CAA_AIRPORTS = {
 
 # City names for the table where the airport table has the municipality.
 CITIES = {"ATH": "Athens", "ADB": "Izmir", "KUL": "Kuala Lumpur", "ECN": "Nicosia (Ercan)", "CJU": "Jeju",
-          "LPA": "Gran Canaria", "JTR": "Santorini", "DEL": "Delhi", "MDE": "Medellin"}
+          "LPA": "Gran Canaria", "JTR": "Santorini", "DEL": "Delhi", "MDE": "Medellin",
+          "XNN": "Xining", "LXA": "Lhasa", "MRS": "Marseille", "JAC": "Jackson Hole"}
 
 
 def get(url):
@@ -206,6 +230,9 @@ def main(argv=None):
             continue
         rank += 1
         n += add(x, y, "dot-international-2025", str(rank), int(float(r["pax"])))
+
+    for x, y, edr, rank in TURBLI:
+        add(x, y, "turbli-2025", rank, edr)
 
     routes, used = [], set()
     for key in sorted(picked):
