@@ -51,7 +51,7 @@ ADB-IST,ADB,2026-12-01T00:00:00Z,55,1,773,227,0,0,0,0,1,0,8,15,16,17,0,0
 | `outlook` | Share of the samples that came from early-outlook steps, in thousandths |
 | `storm` | 1 if thunderstorm cloud is forecast next to the cruise part of the route |
 
-An empty field means there is nothing to report. It never means calm. No data stays no data: beyond 75° north or south, a cell of 255, or a moment with no step within 3 hours all go into `nodata`. If a step file can't be downloaded, nothing is written for that departure and the next run tries again, so a failed download is never stored as missing data.
+An empty `headline`, `peak` or `reach` means no data. It never means calm. No data stays no data: beyond 75° north or south, a cell of 255, or a moment with no step within 3 hours all go into `nodata`. If a step file can't be downloaded, nothing is written for that departure and the next run tries again, so a failed download is never stored as missing data.
 
 ## The rules are the app's
 

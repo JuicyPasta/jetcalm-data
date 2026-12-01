@@ -68,8 +68,8 @@ export function planFor(route, airports, departure) {
 /**
  * One row of the log: what the app would show for this flight. `grids` maps
  * a step's file to its StepGrid. Shares are in thousandths of the flight
- * time. An empty field means "nothing to report" (no data at all, or no
- * stretch above calm); it never means calm.
+ * time. An empty headline, peak or reach means no data, never calm. The
+ * worst stretch is empty when no stretch is above calm.
  */
 export function rowFor(routeId, from, plan, manifest, grids) {
   const steps = F.stepsFor(manifest, plan.departure, plan.arrival)
