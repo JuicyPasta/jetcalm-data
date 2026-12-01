@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: "37 * * * *"
   workflow_dispatch:
+    inputs:
+      dry:
+        description: Compute the current build again and print the rows; write nothing
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +37,9 @@ jobs:
       - name: Log the current build
         id: log
         continue-on-error: true
-        run: node routes/log.mjs
+        env:
+          DRY: ${{ inputs.dry && '--dry' || '' }}
+        run: node routes/log.mjs $DRY
 
       - name: Commit
         run: |

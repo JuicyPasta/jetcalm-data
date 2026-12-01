@@ -136,6 +136,15 @@ It reads only `routes/log/` and `routes/routes.json`. One line per route, ranked
 
 Days are UTC days of the departure. A departure logged from two builds counts once, from the newer one. Routes with no sample are listed last without a rank.
 
+## Checking the job without waiting for a build
+
+```sh
+node routes/log.mjs --dry                 # here
+gh workflow run routes -f dry=true        # on GitHub Actions
+```
+
+A dry run computes the current build's departure times again, logged or not, prints every row and writes nothing. Use it after changing the route list or the code.
+
 ## Limits
 
 - It is a forecast, not what flights measured. A route at the top of the table had the bumpiest forecasts, nothing more. The forecast's record against pilot reports is in [docs/verification.md](docs/verification.md).

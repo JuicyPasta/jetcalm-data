@@ -3,7 +3,10 @@
 // Run: node --test routes/test/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import * as F from '../forecast.js';
 import { COLUMNS, decodeLog, logBuild, logPath, originFor, planFor, slotsFor } from '../lib.mjs';
@@ -172,4 +175,29 @@ test('a step file that cannot be read stops the departure: nothing is written', 
   const result = await logBuild({ ...args, now: at('2026-11-30T23:41:00Z') });
   assert.equal(result.failed, 1);
   assert.equal(out.size, 0);
+});
+
+test('the command: a run writes the file, a dry run prints the rows and writes nothing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'route-log-'));
+  for (const [path, bytes] of feed({ generated: '2026-11-30T23:25:07Z', first: '2026-12-01T00:00:00Z', value: 25 })) {
+    mkdirSync(dirname(join(dir, 'v1', path)), { recursive: true });
+    writeFileSync(join(dir, 'v1', path), bytes);
+  }
+  const run = (...more) => execFileSync(process.execPath, [
+    new URL('../log.mjs', import.meta.url).pathname,
+    '--dir', join(dir, 'v1'), '--out', join(dir, 'log'), '--now', '2026-11-30T23:41:00Z', ...more,
+  ]).toString();
+
+  const dry = run('--dry');
+  assert.ok(!existsSync(join(dir, 'log')), 'a dry run writes nothing');
+  assert.match(dry, /dry run, not written: 2026-12-01\/dep0000_gen20261130T232507Z\.csv\.gz/);
+  assert.match(dry, /^MDZ-SCL,MDZ,2026-12-01T00:00:00Z,45,2,0,0,1000,/m);
+  assert.equal(dry.split('\n').filter((l) => /^[A-Z]{3}-[A-Z]{3},/.test(l)).length, routeList.routes.length);
+
+  assert.match(run(), /171 routes, 171 with data -> 2026-12-01\/dep0000/);
+  assert.deepEqual(readdirSync(join(dir, 'log', '2026-12-01')), ['dep0000_gen20261130T232507Z.csv.gz']);
+  assert.match(run(), /nothing new to log/);
+  // A dry run after that still computes and prints, and leaves the file alone.
+  assert.match(run('--dry'), /dry run, not written/);
+  assert.equal(readdirSync(join(dir, 'log', '2026-12-01')).length, 1);
 });
