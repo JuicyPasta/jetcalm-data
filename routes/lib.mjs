@@ -4,6 +4,7 @@
 // The forecast itself is forecast.js, the same file the free web forecast
 // uses: a line-by-line port of the app's Dart code. Nothing in here decides
 // what a level, a headline or a share is.
+import { createHash } from 'node:crypto';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import * as F from './forecast.js';
 
@@ -135,14 +136,36 @@ export function gridFrom(info, spec, bytes) {
 }
 
 /**
+ * What decides a file's rows: the step files read, the forecast code, the
+ * thresholds and the route list. Two builds with the same of all four give
+ * the same rows for a departure. That happens every cycle: the feed is
+ * rebuilt when the GFS run arrives and again when the WAFS run does, and a
+ * rebuild for a new GFS run leaves the first two days' step files as they
+ * were.
+ */
+export function inputsOf(meta) {
+  return JSON.stringify([meta.v, meta.steps ?? null, meta.rules, meta.thresholds, meta.list ?? null]);
+}
+
+/** A short id of the route list: the SHA-256 of its routes and their airports' positions, cut to 12. */
+export function listId(routeList) {
+  const at = (code) => [routeList.airports[code].lat, routeList.airports[code].lon];
+  const text = JSON.stringify(routeList.routes.map((r) => [r.id, at(r.from), at(r.to)]));
+  return createHash('sha256').update(text).digest('hex').slice(0, 12);
+}
+
+/**
  * Logs every departure time the current build is due for and has no file
  * for yet. `read(path)` returns the bytes of a path under the feed's v1/;
- * `exists(path)` and `write(path, bytes)` work under the log folder.
+ * `exists(path)` and `write(path, bytes)` work under the log folder;
+ * `others(departure)` returns the header objects of the files already
+ * there for that departure. A build whose rows would be the same as a file
+ * already there (see inputsOf) is not written again.
  * A step file that cannot be read stops that departure time with nothing
  * written, so the next run tries again: a failed download is never logged
  * as missing data.
  */
-export async function logBuild({ read, exists, write, routeList, now, rules, log = () => {} }) {
+export async function logBuild({ read, exists, write, others = async () => [], routeList, now, rules, log = () => {} }) {
   const raw = JSON.parse(Buffer.from(await read('manifest.json')).toString());
   if (typeof raw.generated !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(raw.generated)) {
     throw new Error(`manifest has no usable generated time: ${raw.generated}`);
@@ -150,13 +173,23 @@ export async function logBuild({ read, exists, write, routeList, now, rules, log
   const manifest = F.parseManifest(raw);
   const grids = new Map();
   const written = [];
+  const same = [];
+  const list = listId(routeList);
   let failed = 0;
   for (const departure of slotsFor(manifest, now)) {
     const path = logPath(departure, raw.generated);
     if (await exists(path)) continue;
     const plans = routeList.routes.map((r) => [r, planFor(r, routeList.airports, departure)]);
+    const infos = stepInfosFor(manifest, plans.map((p) => p[1]));
+    const inputs = { v: FORMAT_VERSION, steps: infos.map((i) => i.file), rules, thresholds: manifest.thresholds, list };
+    const twin = (await others(departure)).find((meta) => inputsOf(meta) === inputsOf(inputs));
+    if (twin) {
+      same.push({ departure: iso(departure), generated: twin.generated });
+      log(`departure ${iso(departure)} from build ${raw.generated}: same rows as build ${twin.generated}, not written again`);
+      continue;
+    }
     try {
-      for (const info of stepInfosFor(manifest, plans.map((p) => p[1]))) {
+      for (const info of infos) {
         if (!grids.has(info.file)) grids.set(info.file, gridFrom(info, manifest.grid, await read(info.file)));
       }
     } catch (e) {
@@ -176,6 +209,8 @@ export async function logBuild({ read, exists, write, routeList, now, rules, log
       routes: rows.length,
       with_data: rows.filter((r) => r.headline !== '').length,
       rules,
+      list,
+      steps: inputs.steps,
       logged: iso(Math.floor(now / 1000) * 1000),
     };
     if (Array.isArray(raw.problems) && raw.problems.length) meta.problems = raw.problems;
@@ -183,5 +218,5 @@ export async function logBuild({ read, exists, write, routeList, now, rules, log
     written.push({ path, meta, rows });
     log(`departure ${meta.dep} from build ${meta.generated}: ${meta.routes} routes, ${meta.with_data} with data -> ${path}`);
   }
-  return { generated: raw.generated, written, failed };
+  return { generated: raw.generated, written, same, failed };
 }

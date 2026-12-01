@@ -38,6 +38,9 @@ function harness(files, out = new Map()) {
   return {
     out,
     args: {
+      others: async (departure) => [...out.entries()]
+        .filter(([path]) => path.startsWith(logPath(departure, '').replace(/_gen.*$/, '_gen')))
+        .map(([, bytes]) => decodeLog(bytes).meta),
       read: async (path) => {
         if (!files.has(path)) throw new Error(`404 ${path}`);
         return files.get(path);
@@ -200,4 +203,50 @@ test('the command: a run writes the file, a dry run prints the rows and writes n
   // A dry run after that still computes and prints, and leaves the file alone.
   assert.match(run('--dry'), /dry run, not written/);
   assert.equal(readdirSync(join(dir, 'log', '2026-12-01')).length, 1);
+});
+
+test('a rebuild that leaves the step files as they were is not logged again', async () => {
+  // The feed is rebuilt when the GFS run arrives and again when the WAFS run
+  // does. The first keeps the step files of the first two days: same rows.
+  const first = feed({ generated: '2026-11-30T23:25:07Z', first: '2026-12-01T00:00:00Z', value: 25 });
+  const { out, args } = harness(first);
+  await logBuild({ ...args, now: at('2026-11-30T23:41:00Z') });
+  assert.equal(out.size, 1);
+  const meta = decodeLog([...out.values()][0]).meta;
+  assert.equal(meta.steps[0], 'run/f006.bin.gz');
+  assert.ok(meta.steps.length >= 6 && /^[0-9a-f]{12}$/.test(meta.list), JSON.stringify(meta));
+
+  const rebuilt = new Map(first);
+  const manifest = JSON.parse(first.get('manifest.json').toString());
+  rebuilt.set('manifest.json', Buffer.from(JSON.stringify({ ...manifest, generated: '2026-12-01T04:35:17Z', gfs_run: '2026120106' })));
+  const again = await logBuild({ ...args, read: async (path) => rebuilt.get(path), now: at('2026-12-01T04:48:00Z') });
+  assert.equal(again.written.length, 0);
+  assert.deepEqual(again.same, [{ departure: '2026-12-01T00:00:00Z', generated: '2026-11-30T23:25:07Z' }]);
+  assert.equal(out.size, 1);
+
+  // No newer build by 06:00: the rebuilt one is logged for that departure, which has no file yet.
+  const late = await logBuild({ ...args, read: async (path) => rebuilt.get(path), now: at('2026-12-01T06:10:00Z') });
+  assert.deepEqual(late.written.map((w) => w.path), ['2026-12-01/dep0600_gen20261201T043517Z.csv.gz']);
+
+  // New step files (a new WAFS run), a longer route list, other thresholds or other rules: logged.
+  const wafs = new Map();
+  for (const [path, bytes] of feed({ generated: '2026-12-01T05:25:00Z', first: '2026-12-01T00:00:00Z', value: 25 })) {
+    wafs.set(path.replace('run/', 'run2/'), bytes);
+  }
+  wafs.set('manifest.json', Buffer.from(wafs.get('manifest.json').toString().replaceAll('run/', 'run2/')));
+  const newRun = await logBuild({ ...args, read: async (path) => wafs.get(path), now: at('2026-12-01T05:40:00Z') });
+  assert.deepEqual(newRun.written.map((w) => w.path), ['2026-12-01/dep0000_gen20261201T052500Z.csv.gz']);
+
+  const shorter = { ...routeList, routes: routeList.routes.slice(0, 150) };
+  const h2 = harness(first);
+  await logBuild({ ...h2.args, routeList: shorter, now: at('2026-11-30T23:41:00Z') });
+  const grown = await logBuild({ ...h2.args, read: async (path) => rebuilt.get(path), now: at('2026-12-01T04:48:00Z') });
+  assert.equal(grown.written.length, 1, 'the list grew: the rebuild is logged');
+  const other = await logBuild({ ...h2.args, rules: 'other code', read: async (path) => rebuilt.get(path), now: at('2026-12-01T04:48:00Z') });
+  assert.equal(other.written.length, 0, 'already written for this build');
+
+  // A file from before this rule (no steps in its header) never counts as the same.
+  const h3 = harness(first);
+  h3.args.others = async () => [{ v: 1, generated: 'old', rules: 'test', thresholds: manifest.thresholds }];
+  assert.equal((await logBuild({ ...h3.args, now: at('2026-11-30T23:41:00Z') })).written.length, 1);
 });

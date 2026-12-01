@@ -15,6 +15,8 @@ routes/log/2026-12-01/dep0000_gen20261130T232507Z.csv.gz
 
 A file is written once and never changed. A run with nothing new writes nothing and takes a few seconds.
 
+The feed is rebuilt twice per cycle: when the GFS run arrives (about 4.5 hours after 00, 06, 12 and 18 UTC) and again when the WAFS run does (about an hour later). The first rebuild changes only the steps beyond 48 hours, so its rows for the departure already logged would be the same. The job does not write those again: a build is skipped for a departure when a file is already there that was made from the same step files, code, thresholds and route list (`steps`, `rules`, `thresholds` and `list` in the header). Since 2026-12-01. The two 00:00 files of that day are from before the rule and show why: the rows of the 154 routes they share are identical.
+
 The first line is `# ` and a JSON object about the build. The rest is CSV with one row per route.
 
 ```
@@ -33,6 +35,8 @@ ADB-IST,ADB,2026-12-01T00:00:00Z,55,1,773,227,0,0,0,0,1,0,8,15,16,17,0,0
 | `first_valid` | The build's first step |
 | `routes`, `with_data` | Rows in the file, and rows that have a headline |
 | `rules` | The forecast code used: `forecast.js` and the start of its SHA-256 |
+| `list` | The route list used: the start of a SHA-256 over its routes and their airports' positions (from the third file on) |
+| `steps` | The step files the rows were read from (from the third file on) |
 | `logged` | When the file was written |
 | `problems` | Copied from the manifest when a source had failed |
 
@@ -158,7 +162,7 @@ A dry run computes the current build's departure times again, logged or not, pri
 
 ## Cost
 
-Measured on the first run (2026-11-30): the job step takes about a second, the whole workflow run 13 seconds. One file was 3.4 KB with 154 routes and is about 3.8 KB with 171, so about 15 KB a day at four builds a day, under 0.5 MB a month.
+Measured on the first run (2026-11-30): the job step takes about a second, the whole workflow run 13 seconds. One file was 3.4 KB with 154 routes and is about 3.8 KB with 171. The feed is built about eight times a day, but only the four builds with a new WAFS run are written (see above), so about 15 KB a day, under 0.5 MB a month.
 
 ## Files
 

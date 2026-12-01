@@ -10,10 +10,10 @@
 // the rows and writes nothing: a way to check the job after a change to the
 // route list or the code without waiting for the next build.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLUMNS, logBuild } from './lib.mjs';
+import { COLUMNS, decodeLog, logBuild, logPath } from './lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = 'https://juicypasta.github.io/jetcalm-data/v1/';
@@ -58,6 +58,15 @@ const read = dir
 const result = await logBuild({
   read,
   exists: async (path) => !dry && existsSync(join(out, path)),
+  // The files already written for a departure, whatever the build.
+  others: async (departure) => {
+    const [day, name] = logPath(departure, '').split('/');
+    const prefix = name.slice(0, name.indexOf('_gen') + 4);
+    if (dry || !existsSync(join(out, day))) return [];
+    return readdirSync(join(out, day))
+      .filter((f) => f.startsWith(prefix) && f.endsWith('.csv.gz'))
+      .map((f) => decodeLog(readFileSync(join(out, day, f))).meta);
+  },
   write: async (path, bytes) => {
     if (dry) return;
     mkdirSync(dirname(join(out, path)), { recursive: true });
@@ -74,5 +83,5 @@ if (dry) {
     for (const row of file.rows) console.log(COLUMNS.map((c) => row[c]).join(','));
   }
 }
-if (!result.written.length && !result.failed) console.log(`build ${result.generated}: nothing new to log`);
+if (!result.written.length && !result.same.length && !result.failed) console.log(`build ${result.generated}: nothing new to log`);
 process.exit(result.failed ? 1 : 0);
