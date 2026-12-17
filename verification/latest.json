@@ -1,137 +1,137 @@
 {
  "all": {
-  "agree": 22036,
+  "agree": 22226,
   "agree_rate": 0.506,
   "any_turbulence": {
-   "expected_light_or_more": 28613,
-   "hit_rate": 0.8,
-   "reports": 35781
+   "expected_light_or_more": 28859,
+   "hit_rate": 0.799,
+   "reports": 36097
   },
   "by_band": {
-   "cruise": 29446,
-   "low": 14107
+   "cruise": 29740,
+   "low": 14212
   },
   "by_kind": {
-   "wafs": 43553
+   "wafs": 43952
   },
   "confusion_could_reach": {
    "calm": {
-    "light": 1492,
+    "light": 1508,
     "light-moderate": 245,
-    "moderate": 450,
-    "none": 1655,
+    "moderate": 453,
+    "none": 1675,
     "severe": 13
    },
    "light": {
-    "light": 5540,
-    "light-moderate": 1717,
-    "moderate": 3033,
-    "none": 3327,
-    "severe": 39
+    "light": 5594,
+    "light-moderate": 1742,
+    "moderate": 3059,
+    "none": 3359,
+    "severe": 42
    },
    "moderate": {
-    "light": 6575,
-    "light-moderate": 3435,
-    "moderate": 7368,
-    "none": 2384,
-    "severe": 191
+    "light": 6636,
+    "light-moderate": 3474,
+    "moderate": 7428,
+    "none": 2413,
+    "severe": 192
    },
    "severe": {
     "light": 142,
-    "light-moderate": 130,
+    "light-moderate": 131,
     "moderate": 404,
     "none": 37,
     "severe": 52
    },
    "strong": {
-    "light": 1136,
-    "light-moderate": 971,
-    "moderate": 2638,
-    "none": 369,
-    "severe": 210
+    "light": 1141,
+    "light-moderate": 977,
+    "moderate": 2652,
+    "none": 371,
+    "severe": 212
    }
   },
   "confusion_expected": {
    "calm": {
-    "light": 4200,
-    "light-moderate": 1070,
-    "moderate": 1864,
-    "none": 3538,
+    "light": 4243,
+    "light-moderate": 1079,
+    "moderate": 1882,
+    "none": 3574,
     "severe": 34
    },
    "light": {
-    "light": 6796,
-    "light-moderate": 2779,
-    "moderate": 5422,
-    "none": 3045,
-    "severe": 94
+    "light": 6856,
+    "light-moderate": 2820,
+    "moderate": 5472,
+    "none": 3081,
+    "severe": 98
    },
    "moderate": {
-    "light": 3523,
-    "light-moderate": 2272,
-    "moderate": 5453,
-    "none": 1068,
-    "severe": 257
+    "light": 3555,
+    "light-moderate": 2290,
+    "moderate": 5485,
+    "none": 1079,
+    "severe": 259
    },
    "severe": {
     "light": 20,
-    "light-moderate": 21,
+    "light-moderate": 22,
     "moderate": 76,
     "none": 6,
     "severe": 8
    },
    "strong": {
-    "light": 346,
-    "light-moderate": 356,
-    "moderate": 1078,
+    "light": 347,
+    "light-moderate": 358,
+    "moderate": 1081,
     "none": 115,
     "severe": 112
    }
   },
   "median_lead_hours": 9.0,
   "moderate_or_greater": {
-   "could_reach_moderate_or_more": 10863,
-   "expected_moderate_or_more": 6984,
+   "could_reach_moderate_or_more": 10940,
+   "expected_moderate_or_more": 7021,
    "hit_rate_could_reach": 0.754,
-   "hit_rate_expected": 0.485,
-   "reports": 14398
+   "hit_rate_expected": 0.484,
+   "reports": 14507
   },
-  "n": 43553,
+  "n": 43952,
   "per_reported": {
    "light": {
-    "agree": 6796,
-    "n": 14885,
-    "rate": 0.457
+    "agree": 6856,
+    "n": 15021,
+    "rate": 0.456
    },
    "light-moderate": {
-    "agree": 5051,
-    "n": 6498,
-    "rate": 0.777
+    "agree": 5110,
+    "n": 6569,
+    "rate": 0.778
    },
    "moderate": {
-    "agree": 6531,
-    "n": 13893,
-    "rate": 0.47
+    "agree": 6566,
+    "n": 13996,
+    "rate": 0.469
    },
    "none": {
-    "agree": 3538,
-    "n": 7772,
+    "agree": 3574,
+    "n": 7855,
     "rate": 0.455
    },
    "severe": {
     "agree": 120,
-    "n": 505,
-    "rate": 0.238
+    "n": 511,
+    "rate": 0.235
    }
   },
   "smooth_reports": {
    "calm_rate": 0.455,
-   "expected_calm": 3538,
-   "expected_light_or_less": 6583,
+   "expected_calm": 3574,
+   "expected_light_or_less": 6655,
    "light_or_less_rate": 0.847,
-   "reports": 7772
+   "reports": 7855
   },
-  "within_range": 29514,
+  "within_range": 29781,
   "within_range_rate": 0.678
  },
  "daily": {
@@ -3241,427 +3241,561 @@
    "within_range_rate": 0.659
   },
   "2026-12-16": {
-   "agree": 934,
-   "agree_rate": 0.556,
+   "agree": 1122,
+   "agree_rate": 0.541,
    "any_turbulence": {
-    "expected_light_or_more": 1221,
-    "hit_rate": 0.864,
-    "reports": 1413
+    "expected_light_or_more": 1464,
+    "hit_rate": 0.849,
+    "reports": 1725
    },
    "by_band": {
-    "cruise": 1127,
-    "low": 554
+    "cruise": 1415,
+    "low": 659
    },
    "by_kind": {
-    "wafs": 1681
+    "wafs": 2074
    },
    "confusion_could_reach": {
     "calm": {
-     "light": 46,
+     "light": 62,
      "light-moderate": 3,
-     "moderate": 9,
-     "none": 57,
+     "moderate": 12,
+     "none": 77,
      "severe": 0
     },
     "light": {
-     "light": 165,
-     "light-moderate": 40,
-     "moderate": 88,
-     "none": 79,
-     "severe": 0
+     "light": 218,
+     "light-moderate": 64,
+     "moderate": 114,
+     "none": 111,
+     "severe": 3
     },
     "moderate": {
-     "light": 227,
-     "light-moderate": 108,
-     "moderate": 275,
-     "none": 91,
-     "severe": 12
+     "light": 286,
+     "light-moderate": 147,
+     "moderate": 335,
+     "none": 118,
+     "severe": 13
     },
     "severe": {
      "light": 26,
-     "light-moderate": 15,
+     "light-moderate": 16,
      "moderate": 40,
      "none": 5,
      "severe": 6
     },
     "strong": {
-     "light": 63,
-     "light-moderate": 62,
-     "moderate": 206,
-     "none": 36,
-     "severe": 22
+     "light": 68,
+     "light-moderate": 68,
+     "moderate": 220,
+     "none": 38,
+     "severe": 24
     }
    },
    "confusion_expected": {
     "calm": {
-     "light": 123,
-     "light-moderate": 20,
-     "moderate": 49,
-     "none": 101,
+     "light": 166,
+     "light-moderate": 28,
+     "moderate": 67,
+     "none": 137,
      "severe": 0
     },
     "light": {
-     "light": 216,
-     "light-moderate": 82,
-     "moderate": 148,
-     "none": 95,
-     "severe": 1
+     "light": 274,
+     "light-moderate": 123,
+     "moderate": 198,
+     "none": 130,
+     "severe": 5
     },
     "moderate": {
-     "light": 161,
-     "light-moderate": 105,
-     "moderate": 333,
-     "none": 61,
-     "severe": 22
+     "light": 192,
+     "light-moderate": 123,
+     "moderate": 365,
+     "none": 71,
+     "severe": 24
     },
     "severe": {
      "light": 3,
-     "light-moderate": 2,
+     "light-moderate": 3,
      "moderate": 8,
      "none": 2,
      "severe": 1
     },
     "strong": {
-     "light": 24,
-     "light-moderate": 19,
-     "moderate": 80,
+     "light": 25,
+     "light-moderate": 21,
+     "moderate": 83,
      "none": 9,
      "severe": 16
     }
    },
-   "median_lead_hours": 6.0,
+   "median_lead_hours": 9.0,
    "moderate_or_greater": {
-    "could_reach_moderate_or_more": 561,
-    "expected_moderate_or_more": 460,
-    "hit_rate_could_reach": 0.853,
-    "hit_rate_expected": 0.699,
-    "reports": 658
+    "could_reach_moderate_or_more": 638,
+    "expected_moderate_or_more": 497,
+    "hit_rate_could_reach": 0.832,
+    "hit_rate_expected": 0.648,
+    "reports": 767
    },
-   "n": 1681,
+   "n": 2074,
    "per_reported": {
     "light": {
-     "agree": 216,
-     "n": 527,
-     "rate": 0.41
+     "agree": 274,
+     "n": 660,
+     "rate": 0.415
     },
     "light-moderate": {
-     "agree": 187,
-     "n": 228,
-     "rate": 0.82
+     "agree": 246,
+     "n": 298,
+     "rate": 0.826
     },
     "moderate": {
-     "agree": 413,
-     "n": 618,
-     "rate": 0.668
+     "agree": 448,
+     "n": 721,
+     "rate": 0.621
     },
     "none": {
-     "agree": 101,
-     "n": 268,
-     "rate": 0.377
+     "agree": 137,
+     "n": 349,
+     "rate": 0.393
     },
     "severe": {
      "agree": 17,
-     "n": 40,
-     "rate": 0.425
+     "n": 46,
+     "rate": 0.37
     }
    },
    "smooth_reports": {
-    "calm_rate": 0.377,
-    "expected_calm": 101,
-    "expected_light_or_less": 196,
-    "light_or_less_rate": 0.731,
-    "reports": 268
+    "calm_rate": 0.393,
+    "expected_calm": 137,
+    "expected_light_or_less": 267,
+    "light_or_less_rate": 0.765,
+    "reports": 349
    },
-   "within_range": 1139,
-   "within_range_rate": 0.678
+   "within_range": 1403,
+   "within_range_rate": 0.676
+  },
+  "2026-12-17": {
+   "agree": 2,
+   "agree_rate": 0.333,
+   "any_turbulence": {
+    "expected_light_or_more": 3,
+    "hit_rate": 0.75,
+    "reports": 4
+   },
+   "by_band": {
+    "cruise": 6
+   },
+   "by_kind": {
+    "wafs": 6
+   },
+   "confusion_could_reach": {
+    "calm": {
+     "light": 0,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    },
+    "light": {
+     "light": 1,
+     "light-moderate": 1,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    },
+    "moderate": {
+     "light": 2,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 2,
+     "severe": 0
+    },
+    "severe": {
+     "light": 0,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    },
+    "strong": {
+     "light": 0,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    }
+   },
+   "confusion_expected": {
+    "calm": {
+     "light": 0,
+     "light-moderate": 1,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    },
+    "light": {
+     "light": 2,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 1,
+     "severe": 0
+    },
+    "moderate": {
+     "light": 1,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 1,
+     "severe": 0
+    },
+    "severe": {
+     "light": 0,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    },
+    "strong": {
+     "light": 0,
+     "light-moderate": 0,
+     "moderate": 0,
+     "none": 0,
+     "severe": 0
+    }
+   },
+   "median_lead_hours": 6.0,
+   "moderate_or_greater": {
+    "could_reach_moderate_or_more": 0,
+    "expected_moderate_or_more": 0,
+    "hit_rate_could_reach": null,
+    "hit_rate_expected": null,
+    "reports": 0
+   },
+   "n": 6,
+   "per_reported": {
+    "light": {
+     "agree": 2,
+     "n": 3,
+     "rate": 0.667
+    },
+    "light-moderate": {
+     "agree": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "moderate": {
+     "agree": 0,
+     "n": 0,
+     "rate": null
+    },
+    "none": {
+     "agree": 0,
+     "n": 2,
+     "rate": 0.0
+    },
+    "severe": {
+     "agree": 0,
+     "n": 0,
+     "rate": null
+    }
+   },
+   "smooth_reports": {
+    "calm_rate": 0.0,
+    "expected_calm": 0,
+    "expected_light_or_less": 1,
+    "light_or_less_rate": 0.5,
+    "reports": 2
+   },
+   "within_range": 3,
+   "within_range_rate": 0.5
   }
  },
  "first_report": "2026-11-23T22:30:00Z",
- "generated": "2026-12-16T18:55:05Z",
+ "generated": "2026-12-17T00:54:54Z",
  "last_30_days": {
-  "agree": 22036,
+  "agree": 22226,
   "agree_rate": 0.506,
   "any_turbulence": {
-   "expected_light_or_more": 28613,
-   "hit_rate": 0.8,
-   "reports": 35781
+   "expected_light_or_more": 28859,
+   "hit_rate": 0.799,
+   "reports": 36097
   },
   "by_band": {
-   "cruise": 29446,
-   "low": 14107
+   "cruise": 29740,
+   "low": 14212
   },
   "by_kind": {
-   "wafs": 43553
+   "wafs": 43952
   },
   "confusion_could_reach": {
    "calm": {
-    "light": 1492,
+    "light": 1508,
     "light-moderate": 245,
-    "moderate": 450,
-    "none": 1655,
+    "moderate": 453,
+    "none": 1675,
     "severe": 13
    },
    "light": {
-    "light": 5540,
-    "light-moderate": 1717,
-    "moderate": 3033,
-    "none": 3327,
-    "severe": 39
+    "light": 5594,
+    "light-moderate": 1742,
+    "moderate": 3059,
+    "none": 3359,
+    "severe": 42
    },
    "moderate": {
-    "light": 6575,
-    "light-moderate": 3435,
-    "moderate": 7368,
-    "none": 2384,
-    "severe": 191
+    "light": 6636,
+    "light-moderate": 3474,
+    "moderate": 7428,
+    "none": 2413,
+    "severe": 192
    },
    "severe": {
     "light": 142,
-    "light-moderate": 130,
+    "light-moderate": 131,
     "moderate": 404,
     "none": 37,
     "severe": 52
    },
    "strong": {
-    "light": 1136,
-    "light-moderate": 971,
-    "moderate": 2638,
-    "none": 369,
-    "severe": 210
+    "light": 1141,
+    "light-moderate": 977,
+    "moderate": 2652,
+    "none": 371,
+    "severe": 212
    }
   },
   "confusion_expected": {
    "calm": {
-    "light": 4200,
-    "light-moderate": 1070,
-    "moderate": 1864,
-    "none": 3538,
+    "light": 4243,
+    "light-moderate": 1079,
+    "moderate": 1882,
+    "none": 3574,
     "severe": 34
    },
    "light": {
-    "light": 6796,
-    "light-moderate": 2779,
-    "moderate": 5422,
-    "none": 3045,
-    "severe": 94
+    "light": 6856,
+    "light-moderate": 2820,
+    "moderate": 5472,
+    "none": 3081,
+    "severe": 98
    },
    "moderate": {
-    "light": 3523,
-    "light-moderate": 2272,
-    "moderate": 5453,
-    "none": 1068,
-    "severe": 257
+    "light": 3555,
+    "light-moderate": 2290,
+    "moderate": 5485,
+    "none": 1079,
+    "severe": 259
    },
    "severe": {
     "light": 20,
-    "light-moderate": 21,
+    "light-moderate": 22,
     "moderate": 76,
     "none": 6,
     "severe": 8
    },
    "strong": {
-    "light": 346,
-    "light-moderate": 356,
-    "moderate": 1078,
+    "light": 347,
+    "light-moderate": 358,
+    "moderate": 1081,
     "none": 115,
     "severe": 112
    }
   },
   "median_lead_hours": 9.0,
   "moderate_or_greater": {
-   "could_reach_moderate_or_more": 10863,
-   "expected_moderate_or_more": 6984,
+   "could_reach_moderate_or_more": 10940,
+   "expected_moderate_or_more": 7021,
    "hit_rate_could_reach": 0.754,
-   "hit_rate_expected": 0.485,
-   "reports": 14398
+   "hit_rate_expected": 0.484,
+   "reports": 14507
   },
-  "n": 43553,
+  "n": 43952,
   "per_reported": {
    "light": {
-    "agree": 6796,
-    "n": 14885,
-    "rate": 0.457
+    "agree": 6856,
+    "n": 15021,
+    "rate": 0.456
    },
    "light-moderate": {
-    "agree": 5051,
-    "n": 6498,
-    "rate": 0.777
+    "agree": 5110,
+    "n": 6569,
+    "rate": 0.778
    },
    "moderate": {
-    "agree": 6531,
-    "n": 13893,
-    "rate": 0.47
+    "agree": 6566,
+    "n": 13996,
+    "rate": 0.469
    },
    "none": {
-    "agree": 3538,
-    "n": 7772,
+    "agree": 3574,
+    "n": 7855,
     "rate": 0.455
    },
    "severe": {
     "agree": 120,
-    "n": 505,
-    "rate": 0.238
+    "n": 511,
+    "rate": 0.235
    }
   },
   "smooth_reports": {
    "calm_rate": 0.455,
-   "expected_calm": 3538,
-   "expected_light_or_less": 6583,
+   "expected_calm": 3574,
+   "expected_light_or_less": 6655,
    "light_or_less_rate": 0.847,
-   "reports": 7772
+   "reports": 7855
   },
-  "within_range": 29514,
+  "within_range": 29781,
   "within_range_rate": 0.678
  },
  "last_7_days": {
-  "agree": 7465,
-  "agree_rate": 0.52,
+  "agree": 7165,
+  "agree_rate": 0.516,
   "any_turbulence": {
-   "expected_light_or_more": 9785,
-   "hit_rate": 0.827,
-   "reports": 11839
+   "expected_light_or_more": 9407,
+   "hit_rate": 0.823,
+   "reports": 11431
   },
   "by_band": {
-   "cruise": 9082,
-   "low": 5277
+   "cruise": 8907,
+   "low": 4987
   },
   "by_kind": {
-   "wafs": 14359
+   "wafs": 13894
   },
   "confusion_could_reach": {
    "calm": {
-    "light": 471,
-    "light-moderate": 78,
-    "moderate": 140,
-    "none": 587,
-    "severe": 4
+    "light": 462,
+    "light-moderate": 72,
+    "moderate": 134,
+    "none": 586,
+    "severe": 3
    },
    "light": {
-    "light": 1445,
-    "light-moderate": 412,
-    "moderate": 795,
-    "none": 942,
-    "severe": 16
+    "light": 1421,
+    "light-moderate": 420,
+    "moderate": 793,
+    "none": 937,
+    "severe": 19
    },
    "moderate": {
-    "light": 1986,
-    "light-moderate": 1043,
-    "moderate": 2457,
-    "none": 810,
-    "severe": 108
+    "light": 1909,
+    "light-moderate": 1010,
+    "moderate": 2309,
+    "none": 767,
+    "severe": 100
    },
    "severe": {
-    "light": 98,
-    "light-moderate": 76,
-    "moderate": 201,
+    "light": 91,
+    "light-moderate": 75,
+    "moderate": 193,
     "none": 20,
-    "severe": 28
+    "severe": 27
    },
    "strong": {
-    "light": 515,
-    "light-moderate": 471,
-    "moderate": 1342,
-    "none": 161,
-    "severe": 153
+    "light": 497,
+    "light-moderate": 460,
+    "moderate": 1289,
+    "none": 153,
+    "severe": 147
    }
   },
   "confusion_expected": {
    "calm": {
-    "light": 1241,
-    "light-moderate": 278,
+    "light": 1219,
+    "light-moderate": 271,
     "moderate": 525,
-    "none": 1184,
-    "severe": 10
+    "none": 1164,
+    "severe": 9
    },
    "light": {
-    "light": 1780,
-    "light-moderate": 731,
-    "moderate": 1531,
-    "none": 853,
-    "severe": 50
+    "light": 1735,
+    "light-moderate": 742,
+    "moderate": 1513,
+    "none": 840,
+    "severe": 52
    },
    "moderate": {
-    "light": 1283,
-    "light-moderate": 858,
-    "moderate": 2215,
-    "none": 428,
-    "severe": 169
+    "light": 1229,
+    "light-moderate": 815,
+    "moderate": 2033,
+    "none": 406,
+    "severe": 160
    },
    "severe": {
-    "light": 14,
-    "light-moderate": 13,
-    "moderate": 47,
+    "light": 11,
+    "light-moderate": 14,
+    "moderate": 46,
     "none": 3,
     "severe": 6
    },
    "strong": {
-    "light": 197,
-    "light-moderate": 200,
-    "moderate": 617,
-    "none": 52,
-    "severe": 74
+    "light": 186,
+    "light-moderate": 195,
+    "moderate": 601,
+    "none": 50,
+    "severe": 69
    }
   },
   "median_lead_hours": 9.0,
   "moderate_or_greater": {
-   "could_reach_moderate_or_more": 4289,
-   "expected_moderate_or_more": 3128,
-   "hit_rate_could_reach": 0.818,
-   "hit_rate_expected": 0.596,
-   "reports": 5244
+   "could_reach_moderate_or_more": 4065,
+   "expected_moderate_or_more": 2915,
+   "hit_rate_could_reach": 0.811,
+   "hit_rate_expected": 0.581,
+   "reports": 5014
   },
-  "n": 14359,
+  "n": 13894,
   "per_reported": {
    "light": {
-    "agree": 1780,
-    "n": 4515,
-    "rate": 0.394
+    "agree": 1735,
+    "n": 4380,
+    "rate": 0.396
    },
    "light-moderate": {
-    "agree": 1589,
-    "n": 2080,
+    "agree": 1557,
+    "n": 2037,
     "rate": 0.764
    },
    "moderate": {
-    "agree": 2832,
-    "n": 4935,
-    "rate": 0.574
+    "agree": 2634,
+    "n": 4718,
+    "rate": 0.558
    },
    "none": {
-    "agree": 1184,
-    "n": 2520,
-    "rate": 0.47
+    "agree": 1164,
+    "n": 2463,
+    "rate": 0.473
    },
    "severe": {
-    "agree": 80,
-    "n": 309,
-    "rate": 0.259
+    "agree": 75,
+    "n": 296,
+    "rate": 0.253
    }
   },
   "smooth_reports": {
-   "calm_rate": 0.47,
-   "expected_calm": 1184,
-   "expected_light_or_less": 2037,
-   "light_or_less_rate": 0.808,
-   "reports": 2520
+   "calm_rate": 0.473,
+   "expected_calm": 1164,
+   "expected_light_or_less": 2004,
+   "light_or_less_rate": 0.814,
+   "reports": 2463
   },
-  "within_range": 9657,
-  "within_range_rate": 0.673
+  "within_range": 9331,
+  "within_range_rate": 0.672
  },
- "last_report": "2026-12-16T18:53:00Z",
+ "last_report": "2026-12-17T00:54:00Z",
  "last_run": {
-  "at": "2026-12-16T18:55:05Z",
+  "at": "2026-12-17T00:54:54Z",
   "dropped": {
-   "below FL130 or above FL450": 364,
-   "no turbulence": 1946
+   "below FL130 or above FL450": 498,
+   "no turbulence": 1940
   },
-  "matched": 1016,
-  "new": 821,
+  "matched": 671,
+  "new": 399,
   "not_matched": {
-   "no forecast step published for that time": 107
+   "no forecast step published for that time": 739
   },
-  "reports": 3433,
-  "usable": 1123
+  "reports": 3848,
+  "usable": 1410
  },
  "method": "docs/verification.md",
  "source": "NOAA/NWS Aviation Weather Center pilot reports (aviationweather.gov/api/data/pirep)",
